@@ -2,13 +2,13 @@
   "schemaVersion": 2,
   "timezone": "Asia/Shanghai",
   "validFrom": "2026-10-19",
-  "validThrough": "2026-11-29",
+  "validThrough": "2026-12-06",
   "source": {
     "kind": "user-image",
-    "file": "docs/sources/课程表_20261123-20261129.jpg",
-    "description": "保留10月19日至11月22日五周历史安排。按新图片录入11月23日至29日，周六为有明确钟点的中英数测试。",
-    "dateBasis": "图片未印日期。用户于2026年11月22日提供图片并要求更新，按现有课表结束后的下一完整周11月23日至29日录入。",
-    "weekly": "原固定规则自2026-10-24至2026-11-01：周三四五17:45–18:45体育课，其余日同时间户外活动。用户于2026-11-02确认：从当日起周一至周五08:45–09:45体育课，每天17:00–18:00户外活动。按生效日期分期保留历史；固定活动独立于辅导课表有效期。2026-11-03例外：用户最新确认取消当天户外活动，保留英文面试；常规户外规则在该日暂停。 2026-11-10例外，用户于11月8日确认取消当天户外活动，保留英文面试。 2026-11-17例外，用户于11月15日确认取消当天户外活动，保留英文面试。 11月24日英文面试与固定户外活动重叠，沿用前三周处理，仅该日暂停户外活动。",
+    "file": "docs/sources/课程表_20261130-20261206.png",
+    "description": "保留10月19日至11月29日六周历史安排。按用户新图及当次确认追加11月30日至12月6日课表。",
+    "dateBasis": "图片未印日期。用户于2026年11月29日提供图片并要求更新，依据北京时间与现有课表结束后的下一完整周，按2026年11月30日至12月6日录入。",
+    "weekly": "原固定规则自2026-10-24至2026-11-01：周三四五17:45–18:45体育课，其余日同时间户外活动。用户于2026-11-02确认：从当日起周一至周五08:45–09:45体育课，每天17:00–18:00户外活动。按生效日期分期保留历史；固定活动独立于辅导课表有效期。2026-11-03例外：用户最新确认取消当天户外活动，保留英文面试；常规户外规则在该日暂停。 2026-11-10例外，用户于11月8日确认取消当天户外活动，保留英文面试。 2026-11-17例外，用户于11月15日确认取消当天户外活动，保留英文面试。 11月24日英文面试与固定户外活动重叠，沿用前三周处理，仅该日暂停户外活动。 12月1日英文面试与固定户外活动重叠，延续此前处理，仅该日暂停户外活动；12月2日起恢复原每日户外规则。",
     "weeks": [
       {
         "validFrom": "2026-10-19",
@@ -45,6 +45,12 @@
         "validThrough": "2026-11-29",
         "file": "docs/sources/课程表_20261123-20261129.jpg",
         "description": "工作日英文10:30–12:30、午餐12:30–13:30。周一三四数学、周二五中文，均为13:30–15:30。周二英文面试15:30–17:30，其余工作日作业和单词15:30–17:00。周六上午及午餐留空，中英数测试13:30–16:30。周日白天休息。每天19:30–20:45复习、阅读。11月24日英文面试与固定户外活动重叠，沿用前三周处理，仅该日暂停户外活动。"
+      },
+      {
+        "validFrom": "2026-11-30",
+        "validThrough": "2026-12-06",
+        "file": "docs/sources/课程表_20261130-20261206.png",
+        "description": "周一二四数学10:30–12:30，周三五中文10:30–12:30；工作日午餐12:30–13:30。周一二四五英文13:30–15:30，周三中文面试13:30–14:30、英文14:30–16:30。周一四五作业和单词15:30–17:00，周二英文面试15:30–17:30。周五午餐与作业时间按用户确认修正。周六图片为考试加油提示、时间未注明，周日白天休息。每天19:30–20:45复习、阅读。12月1日沿用此前面试冲突处理，仅当天暂停户外活动。"
       }
     ],
     "updates": [
@@ -62,6 +68,11 @@
         "date": "2026-11-15",
         "file": "docs/sources/课程表_20261116-20261122.png",
         "description": "用户要求更新11月16日至22日课表，并确认取消11月17日当天17:00–18:00户外活动，保留英文面试。"
+      },
+      {
+        "date": "2026-11-29",
+        "file": "docs/sources/课程表_20261130-20261206.png",
+        "description": "用户确认12月4日周五午餐改为12:30–13:30（原图13:00–14:00与英文课重叠），完成作业、记单词沿用15:30–17:00（原图未注明钟点）。12月1日英文面试15:30–17:30与固定户外冲突，延续此前各周的仅当天暂停户外处理；周三中文面试结束14:30，不影响当天17:00户外。"
       }
     ]
   },
@@ -208,6 +219,26 @@
         6
       ],
       "startDate": "2026-11-25",
+      "start": "17:00",
+      "end": "18:00",
+      "text": "户外活动",
+      "textEn": "Outdoor activities",
+      "kind": "activity",
+      "example": false,
+      "endDate": "2026-11-30"
+    },
+    {
+      "id": "weekly-outdoors-afternoon-after-dec01-interview",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "startDate": "2026-12-02",
       "start": "17:00",
       "end": "18:00",
       "text": "户外活动",
@@ -2025,6 +2056,298 @@
       "items": [
         {
           "id": "2026-11-29-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "noteZh": "",
+      "noteEn": "",
+      "items": [
+        {
+          "id": "2026-11-30-morning-maths",
+          "start": "10:30",
+          "end": "12:30",
+          "text": "数学",
+          "textEn": "Maths",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-11-30-lunch",
+          "start": "12:30",
+          "end": "13:30",
+          "text": "午餐",
+          "textEn": "Lunch",
+          "example": false,
+          "kind": "activity"
+        },
+        {
+          "id": "2026-11-30-afternoon-english",
+          "start": "13:30",
+          "end": "15:30",
+          "text": "英文",
+          "textEn": "English",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-11-30-afternoon-homework",
+          "start": "15:30",
+          "end": "17:00",
+          "text": "完成作业、记单词",
+          "textEn": "Homework and vocabulary",
+          "example": false,
+          "kind": "study"
+        },
+        {
+          "id": "2026-11-30-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "noteZh": "",
+      "noteEn": "",
+      "items": [
+        {
+          "id": "2026-12-01-morning-maths",
+          "start": "10:30",
+          "end": "12:30",
+          "text": "数学",
+          "textEn": "Maths",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-01-lunch",
+          "start": "12:30",
+          "end": "13:30",
+          "text": "午餐",
+          "textEn": "Lunch",
+          "example": false,
+          "kind": "activity"
+        },
+        {
+          "id": "2026-12-01-afternoon-english",
+          "start": "13:30",
+          "end": "15:30",
+          "text": "英文",
+          "textEn": "English",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-01-english-interview",
+          "start": "15:30",
+          "end": "17:30",
+          "text": "英文面试",
+          "textEn": "English interview",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-01-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "noteZh": "",
+      "noteEn": "",
+      "items": [
+        {
+          "id": "2026-12-02-morning-chinese",
+          "start": "10:30",
+          "end": "12:30",
+          "text": "中文",
+          "textEn": "Chinese",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-02-lunch",
+          "start": "12:30",
+          "end": "13:30",
+          "text": "午餐",
+          "textEn": "Lunch",
+          "example": false,
+          "kind": "activity"
+        },
+        {
+          "id": "2026-12-02-chinese-interview",
+          "start": "13:30",
+          "end": "14:30",
+          "text": "中文面试",
+          "textEn": "Chinese interview",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-02-afternoon-english",
+          "start": "14:30",
+          "end": "16:30",
+          "text": "英文",
+          "textEn": "English",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-02-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "noteZh": "",
+      "noteEn": "",
+      "items": [
+        {
+          "id": "2026-12-03-morning-maths",
+          "start": "10:30",
+          "end": "12:30",
+          "text": "数学",
+          "textEn": "Maths",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-03-lunch",
+          "start": "12:30",
+          "end": "13:30",
+          "text": "午餐",
+          "textEn": "Lunch",
+          "example": false,
+          "kind": "activity"
+        },
+        {
+          "id": "2026-12-03-afternoon-english",
+          "start": "13:30",
+          "end": "15:30",
+          "text": "英文",
+          "textEn": "English",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-03-afternoon-homework",
+          "start": "15:30",
+          "end": "17:00",
+          "text": "完成作业、记单词",
+          "textEn": "Homework and vocabulary",
+          "example": false,
+          "kind": "study"
+        },
+        {
+          "id": "2026-12-03-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "noteZh": "",
+      "noteEn": "",
+      "items": [
+        {
+          "id": "2026-12-04-morning-chinese",
+          "start": "10:30",
+          "end": "12:30",
+          "text": "中文",
+          "textEn": "Chinese",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-04-lunch",
+          "start": "12:30",
+          "end": "13:30",
+          "text": "午餐",
+          "textEn": "Lunch",
+          "example": false,
+          "kind": "activity"
+        },
+        {
+          "id": "2026-12-04-afternoon-english",
+          "start": "13:30",
+          "end": "15:30",
+          "text": "英文",
+          "textEn": "English",
+          "example": false,
+          "kind": "lesson"
+        },
+        {
+          "id": "2026-12-04-afternoon-homework",
+          "start": "15:30",
+          "end": "17:00",
+          "text": "完成作业、记单词",
+          "textEn": "Homework and vocabulary",
+          "example": false,
+          "kind": "study"
+        },
+        {
+          "id": "2026-12-04-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "noteZh": "考试",
+      "noteEn": "Exam",
+      "items": [
+        {
+          "id": "2026-12-05-evening-study",
+          "start": "19:30",
+          "end": "20:45",
+          "text": "复习、阅读",
+          "textEn": "Review and reading",
+          "example": false,
+          "kind": "study"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "noteZh": "白天休息",
+      "noteEn": "Rest during the day",
+      "items": [
+        {
+          "id": "2026-12-06-evening-study",
           "start": "19:30",
           "end": "20:45",
           "text": "复习、阅读",
