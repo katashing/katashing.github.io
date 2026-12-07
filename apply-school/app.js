@@ -16,7 +16,10 @@
   const reminder=date=>{const n=diffDays(date);return n<0?`已过 ${-n} 天`:n===0?'今天':`还有 ${n} 天`;};
   let scope=location.hash==='#calendar'?'calendar':location.hash==='#retained-records'?'selected':'mainland';
   const inScope=s=>scope==='mainland'?isMainland(s):scope==='selected'?s.selected&&!isMainland(s):s.source!=='selected'&&!isMainland(s);
-  const recordFor=s=>({selected:s.selected,status:s.plan?.status??(s.selected?'待确认':'备选'),submission:s.plan?.submissionDate??'',applicationStart:s.plan?.applicationStartDate??'',deadline:s.plan?.deadlineDate??'',assessment:s.plan?.assessmentDate??'',openDay:s.plan?.openDayDate??'',followup:s.plan?.followupDate??'',followupText:s.plan?.followupText??'',teacherNote:s.plan?.teacherNote??'',officialNote:s.plan?.officialNote??'',applicationUrl:s.plan?.applicationUrl??'',contact:window.TRAVEL_DATA?.schools?.[s.id]?.phone??'',website:window.TRAVEL_DATA?.schools?.[s.id]?.website??'',notes:s.plan?.notes??''});
+  const recordFor=s=>{
+    const travel=window.TRAVEL_DATA?.schools?.[s.id];
+    return {selected:s.selected,status:s.plan?.status??(s.selected?'待确认':'备选'),submission:s.plan?.submissionDate??'',applicationStart:s.plan?.applicationStartDate??'',deadline:s.plan?.deadlineDate??'',assessment:s.plan?.assessmentDate??'',openDay:s.plan?.openDayDate??'',followup:s.plan?.followupDate??'',followupText:s.plan?.followupText??'',teacherNote:s.plan?.teacherNote??'',officialNote:s.plan?.officialNote??'',applicationUrl:s.plan?.applicationUrl??'',contact:[travel?.phone,travel?.phoneNote].filter(Boolean).join(' · '),website:travel?.website??'',notes:s.plan?.notes??''};
+  };
   const assessmentText=p=>{const text=p?.assessmentText?.replace(/^入选者/,'')??'';return text&&/[0-9]月/.test(text)?`${p.assessmentYear??p.year}年${text}`:text;};
   const confirmedAssessment=(s,r)=>Boolean(r.assessment&&(r.status==='获邀笔试'||(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s.plan?.assessmentTime??'')&&s.plan?.assessmentSource)));
   const notAttendingAssessment=s=>s.plan?.assessmentAttendanceDecision==='not_attending_this_session';

@@ -637,7 +637,8 @@ window.TRAVEL_DATA = {
       "englishName": "PENTECOSTAL YU LEUNG FAT PRIMARY SCHOOL",
       "address": "新界粉嶺暉明路16號",
       "website": "http://www.pylfps.edu.hk",
-      "phone": "26795626",
+      "phone": "+852 2679 5626",
+      "phoneNote": "有疑问可找林主任（家长转达）",
       "coordinates": [
         114.13864674,
         22.48179083
