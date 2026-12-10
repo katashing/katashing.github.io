@@ -182,7 +182,33 @@ window.SCHOOL_DATA = [
     highlight: "派位亮眼，多名学生入邓显、风采中学",
     commuteMinutes: 15,
     commute: "东铁线落马洲→上水站（约5分钟） +步行约10分钟 ≈15分钟（过关另计）",
-    source: "north", selected: false, plan: null
+    source: "north", selected: true, plan: {
+      "status": "待笔试",
+      "assessmentDate": "2027-01-08",
+      "assessmentWeekday": "周五",
+      "assessmentTime": "15:15–16:15",
+      "assessmentDuration": "1小时",
+      "assessmentText": "插班笔试",
+      "assessmentItems": "准考证、身份证件、文具",
+      "assessmentSource": "家长提供的笔试安排（2026年12月10日收到）",
+      "followupText": "按准考证核对报到时间和考场。",
+      "updateReceivedAt": "2026-12-10",
+      "tableSummary": {
+        "dates": [
+          {
+            "label": "插班笔试",
+            "text": "2027/1/8（周五）15:15–16:15",
+            "kind": "assessment"
+          }
+        ],
+        "statusNote": "家长提供笔试安排",
+        "notes": [
+          "带准考证、身份证件、文具。"
+        ],
+        "nextAction": "按准考证核对报到时间和考场。"
+      },
+      "notes": "2026年12月10日收到家长提供的笔试安排。家长提供的插班笔试安排为2027年1月8日（周五）15:15–16:15，携带准考证、身份证件、文具。实际递交日期及报到地点未提供。"
+    }
   },
   {
     id: "north03", schoolNumber: 14, name: "圣公会嘉福荣真小学", region: "北区", rank: 3, tier: "Tier 1", net: "81",

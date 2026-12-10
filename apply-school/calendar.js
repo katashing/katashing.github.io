@@ -19,7 +19,7 @@
     return parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===month-1&&parsed.getUTCDate()===day;
   };
   const schoolFor=id=>(window.SCHOOL_DATA??[]).find(school=>school.id===id);
-  const shortNames={north05:'于良发',sz01:'深圳培侨',tp04:'大埔旧墟',tp01:'宝湖道',north03:'嘉福荣真',sz02:'南山中英文',north06:'马锦灿',north04:'靳茂生',north07:'上水惠州','hk-extra02':'曾梅千禧'};
+  const shortNames={north02:'佛教正慧',north05:'于良发',sz01:'深圳培侨',tp04:'大埔旧墟',tp01:'宝湖道',north03:'嘉福荣真',sz02:'南山中英文',north06:'马锦灿',north04:'靳茂生',north07:'上水惠州','hk-extra02':'曾梅千禧'};
   const schoolButton=school=>`<button type="button" class="calendar-school" data-detail="${esc(school.id)}" title="${esc(school.name)}" aria-label="查看${esc(school.name)}详情"><span class="calendar-school-number">${pad(school.schoolNumber)}</span>${esc(shortNames[school.id]||school.name)}</button>`;
   function eventCard(event){
     const school=schoolFor(event.schoolId);
