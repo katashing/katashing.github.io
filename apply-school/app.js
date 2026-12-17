@@ -2,8 +2,8 @@
 (() => {
   const DATA=window.SCHOOL_DATA;
   const TRAVEL_SETTINGS={queueMin:15,queueMax:15,trafficBuffer:15};
-  const STATUSES=['备选','待确认','待开放','已开放，待报名','暂无学位','暂缓报名','本轮暂不推进','准备材料','待递交','已提交','待笔试','获邀笔试','本次不参加笔试','已笔试','面试中','录取','候补','未录取','不再申请'];
-  const APPLYING_STATUSES=new Set(['准备材料','待递交','已提交','待笔试','获邀笔试','已笔试','面试中','候补']);
+  const STATUSES=['备选','待确认','待开放','已开放，待报名','暂无学位','暂缓报名','本轮暂不推进','准备材料','待递交','已提交','待笔试','获邀笔试','本次不参加笔试','已笔试','待面试','面试中','录取','候补','未录取','不再申请'];
+  const APPLYING_STATUSES=new Set(['准备材料','待递交','已提交','待笔试','获邀笔试','已笔试','待面试','面试中','候补']);
   const isApplying=r=>r.selected&&APPLYING_STATUSES.has(r.status);
   const isNoLongerApplying=r=>r.status==='不再申请';
   const isDeferred=(s,r)=>s.id==='sz03'&&r.status==='暂缓报名';
@@ -21,7 +21,7 @@
     return {selected:s.selected,status:s.plan?.status??(s.selected?'待确认':'备选'),submission:s.plan?.submissionDate??'',applicationStart:s.plan?.applicationStartDate??'',deadline:s.plan?.deadlineDate??'',assessment:s.plan?.assessmentDate??'',openDay:s.plan?.openDayDate??'',followup:s.plan?.followupDate??'',followupText:s.plan?.followupText??'',teacherNote:s.plan?.teacherNote??'',officialNote:s.plan?.officialNote??'',applicationUrl:s.plan?.applicationUrl??'',contact:[travel?.phone,travel?.phoneNote].filter(Boolean).join(' · '),website:travel?.website??'',notes:s.plan?.notes??''};
   };
   const assessmentText=p=>{const text=p?.assessmentText?.replace(/^入选者/,'')??'';return text&&/[0-9]月/.test(text)?`${p.assessmentYear??p.year}年${text}`:text;};
-  const confirmedAssessment=(s,r)=>Boolean(r.assessment&&(r.status==='获邀笔试'||(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s.plan?.assessmentTime??'')&&s.plan?.assessmentSource)));
+  const confirmedAssessment=(s,r)=>Boolean(r.assessment&&(s.plan?.assessmentCompleted===true||r.status==='获邀笔试'||(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s.plan?.assessmentTime??'')&&s.plan?.assessmentSource)));
   const notAttendingAssessment=s=>s.plan?.assessmentAttendanceDecision==='not_attending_this_session';
   const assessmentCompleted=s=>s.plan?.assessmentCompleted===true;
   const assessmentLabel=s=>assessmentCompleted(s)?'原笔试安排（已完成）':notAttendingAssessment(s)?'原笔试安排（本次不参加）':'笔试';

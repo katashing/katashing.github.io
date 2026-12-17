@@ -217,35 +217,68 @@ window.SCHOOL_DATA = [
     commute: "东铁线落马洲→粉岭站（2站约7分钟） +步行约10分钟 ≈17分钟（过关另计）",
     source: "north", selected: true,
     plan: {
-      type: "资助", gender: "男女", language: "中英", religion: "基督教",
-      year: 2026, applicationStartDate: "2026-11-19", deadlineDate: "2026-12-03", assessmentDate: "2026-12-12",
-      deadlineText: "11月19-12月3", assessmentText: "12月12日（周六）学校笔试，具体时间及报到安排待校方电邮；个人考试通知待收", actionText: "", alias: "",
-      status: "已提交", submissionDate: "", teacherNote: "家长确认已报名；实际递交日期未提供。", followupText: "留意校方电邮，确认12月12日笔试的具体时间及报到安排。", updateReceivedAt: "2026-11-26",
-      applicationStartSource: "official",
-      deadlineTime: "16:00",
-      assessmentWeekday: "周六",
-      assessmentSession: "具体时间待校方电邮",
-      assessmentSource: "笔试日期沿用11月12日官网核查的学校排期，个人考试通知待收",
-      applicationUrl: "https://forms.gle/QStv3PSYVkKGj5Bj6",
-      officialNote: "官网2026/27插班须知已核：11月19日至12月3日16:00网上申请，12月12日笔试，具体时间电邮通知；2027年2月1日入学。未明列小三空缺，个人考试资格待确认。",
-      dateNote: "学校申请截止：2026年12月3日（周四）16:00；2027年2月1日入学。已报名，笔试具体时间及报到安排待校方电邮。",
-      applicationDecision: "proceed",
-      assessmentConflict: {"date": "2026-12-12", "source": "老师消息（11月12日收到）", "note": "两校原通用笔试排期同为12月12日；家长已选嘉福荣真。嘉福具体时间及报到安排待校方电邮。", "decisionStatus": "已选择嘉福荣真，并已与老师确认；宝湖道本轮暂不推进", "scheduleOnly": true, "selectedSchoolId": "north03", "decisionResolved": true, "rescheduleAvailable": null, "recommendedSchoolId": "north03", "schoolId": "tp01", "schoolName": "大埔旧墟公立学校（宝湖道）", "decisionSource": "家长2026年11月13日直接确认", "decisionReceivedOn": "2026-11-13", "confirmedWithTeacher": true},
-      tableSummary: {
+      "type": "资助",
+      "gender": "男女",
+      "language": "中英",
+      "religion": "基督教",
+      "year": 2026,
+      "applicationStartDate": "2026-11-19",
+      "deadlineDate": "2026-12-03",
+      "assessmentDate": "2026-12-12",
+      "deadlineText": "11月19-12月3",
+      "assessmentText": "12月12日（周六）原学校笔试排期",
+      "actionText": "",
+      "alias": "",
+      "status": "待面试",
+      "submissionDate": "",
+      "teacherNote": "家长转达已通过笔试，12月21日（周一）16:10面试，家长和孩子一起参加。",
+      "followupText": "12月21日（周一）16:10面试，家长和孩子一起参加。",
+      "updateReceivedAt": "2026-12-17",
+      "applicationStartSource": "official",
+      "deadlineTime": "16:00",
+      "assessmentWeekday": "周六",
+      "assessmentSession": "",
+      "assessmentSource": "此前核查的官网学校排期，笔试通过由家长转达",
+      "applicationUrl": "https://forms.gle/QStv3PSYVkKGj5Bj6",
+      "officialNote": "官网2026/27插班须知已核：11月19日至12月3日16:00网上申请，12月12日笔试，具体时间电邮通知；2027年2月1日入学。未明列小三空缺。",
+      "dateNote": "学校申请截止为2026年12月3日16:00，2027年2月1日入学。",
+      "applicationDecision": "proceed",
+      "assessmentConflict": {
+        "date": "2026-12-12",
+        "source": "老师消息（11月12日收到）",
+        "note": "两校原通用笔试排期同为12月12日，家长此前已选嘉福荣真。",
+        "decisionStatus": "已选择嘉福荣真，并已与老师确认；宝湖道本轮暂不推进",
+        "scheduleOnly": true,
+        "selectedSchoolId": "north03",
+        "decisionResolved": true,
+        "rescheduleAvailable": null,
+        "recommendedSchoolId": "north03",
+        "schoolId": "tp01",
+        "schoolName": "大埔旧墟公立学校（宝湖道）",
+        "decisionSource": "家长2026年11月13日直接确认",
+        "decisionReceivedOn": "2026-11-13",
+        "confirmedWithTeacher": true
+      },
+      "tableSummary": {
         "dates": [
           {
-            "label": "学校笔试",
-            "text": "12/12（周六）· 时间待电邮",
+            "label": "面试",
+            "text": "12/21（周一）16:10",
             "kind": "assessment"
           }
         ],
-        "statusNote": "已报名（家长确认）",
-        "nextAction": "等校方电邮确认具体考试时间及报到安排。",
-        "notes": [
-          "个人考试通知待收。"
-        ]
+        "statusNote": "已通过笔试",
+        "nextAction": "家长和孩子一起参加面试。"
       },
-      notes: "2026年11月26日家长确认已报名。实际递交日期未提供。12月12日为学校笔试排期，具体时间、报到安排及个人考试通知待校方电邮。历史记录：11月13日家长已选择嘉福荣真并与老师确认，当时仍待11月19日开放。11月12日收到老师建议，原计划嘉福荣真与大埔旧墟宝湖道同为12月12日上午笔试；上午为当时老师说明。官网同日核实嘉福申请期11月19日至12月3日16:00、12月12日笔试及2027年2月1日入学。10月15日老师共享表曾将嘉福列为11月递交批次。"
+      "notes": "2026年12月17日收到家长更新。家长转达已通过笔试，12月21日（周一）16:10面试，家长和孩子一起参加。历史记录：2026年11月26日家长确认已报名。实际递交日期未提供。12月12日为学校笔试排期，具体时间、报到安排及个人考试通知待校方电邮。历史记录：11月13日家长已选择嘉福荣真并与老师确认，当时仍待11月19日开放。11月12日收到老师建议，原计划嘉福荣真与大埔旧墟宝湖道同为12月12日上午笔试；上午为当时老师说明。官网同日核实嘉福申请期11月19日至12月3日16:00、12月12日笔试及2027年2月1日入学。10月15日老师共享表曾将嘉福列为11月递交批次。",
+      "assessmentCompleted": true,
+      "assessmentCompletionConfirmedOn": "2026-12-17",
+      "assessmentCompletionSource": "家长转达笔试通过",
+      "interviewDate": "2026-12-21",
+      "interviewTime": "16:10",
+      "interviewAttendance": "家长和孩子一起参加",
+      "interviewSource": "家长转达的笔试结果及面试安排（2026年12月17日收到）",
+      "interviewNote": "12月21日（周一）16:10面试，家长和孩子一起参加。安排来源为家长转达的笔试结果及面试安排（2026年12月17日收到）。"
     }
   },
   {
