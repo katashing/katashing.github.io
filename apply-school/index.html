@@ -12,19 +12,19 @@
   <script src="transit-data.js?v=20261123-assessment-status-v49" defer></script>
   <script src="travel.js?v=20261123-assessment-status-v49" defer></script>
   <script src="schedule-checks.js?v=20261217-kafuk-interview-v57" defer></script>
-  <link rel="stylesheet" href="calendar.css?v=20261123-assessment-status-v49">
+  <link rel="stylesheet" href="calendar.css?v=20261218-kindergarten-tab-v58">
   <script src="calendar-data.js?v=20261217-kafuk-interview-v57" defer></script>
   <script src="calendar.js?v=20261217-kafuk-interview-v57" defer></script>
-  <script src="app.js?v=20261217-kafuk-interview-v57" defer></script>
+  <script src="kindergartens.js?v=20261218-kindergarten-tab-v58" defer></script>
+  <script src="app.js?v=20261218-kindergarten-tab-v58" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">学</span><span>学校申请跟踪<small> 小三插班 · 2026—2027</small></span></a>
-    <a class="button" href="kindergarten/">幼儿园申请</a>
+    <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">学</span><span>学校申请跟踪<small id="tracker-cycle">小三插班 · 2026—2027</small></span></a>
   </header>
   <main>
     <section class="workspace" aria-label="学校清单">
-      <nav class="tabs" aria-label="学校表页"><button data-scope="mainland" class="active" aria-pressed="true">大陆学校 <span id="tab-mainland-count">3</span></button><button data-scope="selected" aria-pressed="false">香港已选 <span id="tab-selected-count">10</span></button><button data-scope="candidates" aria-pressed="false">香港备选 <span id="tab-candidate-count">25</span></button><button data-scope="calendar" aria-pressed="false">考试日历</button></nav>
+      <nav class="tabs" aria-label="学校表页"><button data-scope="mainland" class="active" aria-pressed="true">大陆学校 <span id="tab-mainland-count">3</span></button><button data-scope="selected" aria-pressed="false">香港已选 <span id="tab-selected-count">10</span></button><button data-scope="candidates" aria-pressed="false">香港备选 <span id="tab-candidate-count">25</span></button><button data-scope="kindergarten" aria-pressed="false">幼儿园 <span id="tab-kindergarten-count">3</span></button><button data-scope="calendar" aria-pressed="false">考试日历</button></nav>
       <div id="school-table-panel">
       <div class="filters">
         <label class="search"><span class="sr-only">搜索学校或备注</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索学校或备注…"></label>
@@ -40,8 +40,18 @@
       </div>
       <section id="exam-calendar" aria-label="考试日历" hidden></section>
     </section>
-    <details class="sources"><summary>资料来源</summary>
+    <details id="primary-sources" class="sources"><summary>资料来源</summary>
       <div class="source-grid"><div class="source-copy"><p>老师的学校介绍和路程原文直接列在表格中。报名、笔试日期以学校通知为准；红色问题提示保留现有日期。</p><div id="travel-source-notes"></div></div><div class="source-links"><a href="assets/taipo.png" target="_blank" rel="noopener">大埔学校资料 ↗</a><a href="assets/north.png" target="_blank" rel="noopener">北区学校资料 ↗</a></div></div>
+    </details>
+    <details id="kindergarten-sources" class="sources" hidden>
+      <summary>资料来源</summary>
+      <div class="source-grid">
+        <div class="source-copy"><p>报名时间和材料以各园当期招生安排为准。</p></div>
+        <div class="source-links">
+          <a href="https://admission.pkcxys.edu.hk/event/tc/3068?lang=zh" target="_blank" rel="noopener">培侨官方申请须知</a>
+          <a href="https://www.szftedu.cn/xxgk/tzgg/202607/t20260729_177516.html" target="_blank" rel="noopener">福田教育网幼儿园名录</a>
+        </div>
+      </div>
     </details>
   </main>
   <dialog id="detail-dialog" class="detail-dialog">

@@ -97,7 +97,20 @@
 }
 
 @media screen and (max-width:520px) {
-  .tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; padding: 0; }
+  .tabs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; padding: 0; }
   .tabs button { min-width: 0; justify-content: center; gap: 2px; padding: 13px 0; font-size: 12px; letter-spacing: 0; }
   .tabs button span { min-width: 14px; padding: 0 2px; font-size: 9px; }
+}
+
+.kindergarten-sheet .status-legend-exam,
+.kindergarten-sheet .status-legend-deferred { display: none; }
+
+@media screen and (max-width: 420px) {
+  .tabs button { font-size: 11px; }
+  .tabs button span { min-width: 0; }
+}
+
+@media screen and (max-width: 365px) {
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tabs button { padding-block: 9px; }
 }
