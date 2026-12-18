@@ -80,7 +80,7 @@
   }
   function getRows(){
     const query=$('search').value.trim().toLocaleLowerCase();
-    const rows=schoolsInScope().filter(s=>{const r=recordFor(s);return (!$('region').value||s.region===$('region').value)&&(!$('tier').value||($('tier').value==='none'?!s.tier:s.tier===$('tier').value))&&(!$('status').value||r.status===$('status').value)&&(!query||[s.name,s.highlight,s.commute,s.district,s.address,s.plan?.alias,r.notes].join(' ').toLocaleLowerCase().includes(query));});
+    const rows=schoolsInScope().filter(s=>{const r=recordFor(s);return (!$('region').value||s.region===$('region').value)&&(!$('tier').value||($('tier').value==='none'?!s.tier:s.tier===$('tier').value))&&(!$('status').value||r.status===$('status').value)&&(!query||[s.name,s.highlight,s.commute,s.district,s.address,s.plan?.alias,r.notes,...kindergartenFacts(s).flatMap(([label,value])=>[label,value])].join(' ').toLocaleLowerCase().includes(query));});
     const sort=$('sort').value;
     if(sort==='followup'||sort==='deadline')rows.sort((a,b)=>(recordFor(a)[sort==='followup'?'followup':'deadline']||'9999').localeCompare(recordFor(b)[sort==='followup'?'followup':'deadline']||'9999'));
     if(sort==='commute')rows.sort((a,b)=>(window.schoolTravelSortMinutes?.(a,TRAVEL_SETTINGS)??a.commuteMinutes??999)-(window.schoolTravelSortMinutes?.(b,TRAVEL_SETTINGS)??b.commuteMinutes??999));
@@ -113,6 +113,33 @@
     if(p?.actionText&&!r.followupText)pieces.push('<small>电话确认</small>');
     return (pieces.join('')||'<span class="muted">—</span>')+scheduleIssue(s);
   }
+  function campusSummary(campus){
+    return [campus.address,campus.contact,campus.fee,campus.note].filter(Boolean).join('。');
+  }
+  function kindergartenFacts(s){
+    if(!isKindergarten(s))return [];
+    const phoneUrl=s.contact?'tel:'+s.contact.replace(/[^\d+]/g,''):'';
+    return [
+      ['园址',s.address],['招生电话',s.contact,'',phoneUrl],
+      ['招生邮箱',s.plan?.admissionEmail,'',s.plan?.admissionEmail?'mailto:'+s.plan.admissionEmail:''],
+      ['收费资料',s.plan?.fee],
+      ...(s.campuses??[]).map(campus=>[campus.name,campusSummary(campus)]),
+    ].filter(([,value])=>value);
+  }
+  function kindergartenIntroduction(s){
+    const details=kindergartenFacts(s).map(([label,value,,url])=>
+      `<div><strong>${esc(label)}</strong> ${url?`<a href="${esc(url)}">${esc(value)}</a>`:esc(value)}</div>`).join('');
+    return details?'<div class="kindergarten-info">'+details+'</div>':'';
+  }
+  function kindergartenTravelCell(s){
+    const destinations=s.address?[{mapAddress:s.address,mapLabel:'查看园址地图'}]:(s.campuses??[]).filter(campus=>campus.mapAddress);
+    const links=destinations.map(campus=>{
+      const url='https://uri.amap.com/search?keyword='+encodeURIComponent(campus.mapAddress)+'&city=深圳';
+      return `<a class="route-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(campus.mapLabel)}</a>`;
+    }).join('');
+    const timing=destinations.length?'单程时间待核对':'园区待确认';
+    return `<td class="travel-cell" data-label="翰岭院出行">${links}<span class="muted">${timing}</span></td>`;
+  }
   function render(){
     $('tab-mainland-count').textContent=DATA.filter(isMainland).length;
     $('tab-selected-count').textContent=DATA.filter(s=>s.selected&&!isMainland(s)).length;
@@ -141,14 +168,14 @@
       const open=registrationOpen(s,r);
       const deferred=isDeferred(s,r);
       const examScheduled=isExamNotified(s,r);
-      const travel=isKindergarten(s)?'<td class="travel-cell" data-label="翰岭院出行"><span class="muted">待核对</span></td>':window.renderSchoolTravelCells?window.renderSchoolTravelCells(s,TRAVEL_SETTINGS):'<td class="travel-cell" data-label="翰岭院出行">查询中</td>';
+      const travel=isKindergarten(s)?kindergartenTravelCell(s):window.renderSchoolTravelCells?window.renderSchoolTravelCells(s,TRAVEL_SETTINGS):'<td class="travel-cell" data-label="翰岭院出行">查询中</td>';
       const followup=summary?esc(summary.nextAction||'待安排'):r.followup?`<strong class="${diffDays(r.followup)<0?'overdue':''}">${dateText(r.followup)}</strong><span class="muted">${reminder(r.followup)}</span>${confirmedAssessment(s,r)&&r.followupText?`<span class="followup-text">${esc(r.followupText)}</span>`:''}`:r.followupText?esc(r.followupText):'<span class="muted">待安排</span>';
       const retainedHeading=scope==='selected'&&isRetainedRecord(s)&&(index===0||!isRetainedRecord(rows[index-1]))?`<tr id="retained-records" class="retained-section-row" tabindex="-1"><td colspan="8"><strong>不再推进 · 保留记录（${visibleRetainedCount}所）</strong></td></tr>`:'';
       return `${retainedHeading}<tr${examScheduled?' class="exam-scheduled-row"':opening?' class="application-pending-row"':deferred?' class="application-deferred-row"':''}>
         <td data-label="学校"><div class="school-title-row"><span class="school-number" aria-label="学校编号 ${schoolNumber(s)}">${schoolNumber(s)}</span><button class="school-name${applying?' application-active':''}${open&&!deferred?' application-open':''}${deferred?' application-deferred':''}${opening?' application-pending':''}${examScheduled?' exam-scheduled':''}" data-detail="${s.id}">${esc(s.name)}</button></div><div class="school-meta">${isRetainedRecord(s)?'<span class="retained-tag">保留记录</span>':r.selected?`<span class="selected-tag${applying?' application-active':''}">✓ ${isKindergarten(s)?'跟进中':'已选报名'}${applying&&!isKindergarten(s)?' · 申请中':''}</span>`:''}${opening?`<span class="opening-pending-tag">${esc(opening)}</span>`:open?`<span class="opening-open-tag">${deferred?'已开放 · 暂缓报名':'已开放报名'}</span>`:''}</div></td>
         <td data-label="地区"><strong>${esc(s.region||'待确认')}</strong><span class="muted">${s.net?'校网 '+esc(s.net):esc(s.district)}</span></td>
         <td data-label="梯队">${s.tier?`<span class="pill tier tier-${s.tier.slice(-1)}">${esc(s.tier)}</span>`:'<span class="muted">—</span>'}</td>
-        <td data-label="学校介绍" class="school-intro">${esc(introduction(s))||'<span class="muted">—</span>'}</td>
+        <td data-label="学校介绍" class="school-intro">${esc(introduction(s))||'<span class="muted">—</span>'}${kindergartenIntroduction(s)}</td>
         <td data-label="重要日期" class="source-date${summary?' source-date-compact':''}">${dateCell(s,r)}</td>
         <td data-label="报名进度 / 下次跟进" class="progress-cell${summary?' progress-compact':''}"><span class="status-pill" data-status="${esc(r.status)}">${esc(r.status)}</span>${summary?.statusNote?`<small class="status-confirmation">${esc(summary.statusNote)}</small>`:''}${r.submission?`<p class="teacher-update"><span class="important-date">递交日期 ${dateText(r.submission)}</span></p>`:''}${!summary&&r.teacherNote?`<p class="teacher-update">${esc(r.teacherNote)}</p>`:''}${!summary&&r.officialNote?`<p class="teacher-update">${esc(r.officialNote)}</p>`:''}<div class="followup"><small>${summary?'下一步':'下次跟进'}</small>${followup}</div><button type="button" class="summary-details-button" data-detail="${s.id}" aria-label="查看${esc(s.name)}详情">详情</button>${(!summary||isKindergarten(s))&&r.applicationUrl?`<a href="${esc(r.applicationUrl)}" class="route-link" target="_blank" rel="noopener">官方报名 ↗</a>`:''}${!summary&&r.website?`<a href="${esc(r.website)}" class="route-link" target="_blank" rel="noopener">官网 ↗</a>`:''}</td>
         <td data-label="老师路程（原文）" class="teacher-route">${esc(s.commute)||'<span class="muted">—</span>'}</td>
@@ -177,9 +204,9 @@
     const resultFacts=p?.resultDate?[[p.resultLabel||(notAttendingAssessment(s)?'学校结果公布（参考）':'查笔试结果'),p.resultDateText||dateText(p.resultDate),'important-date'],...(p.resultText?[['结果说明',p.resultText]]:[]),...(p.resultSource?[['公布安排来源',p.resultSource]]:[]),...(p.resultUrl?[['结果查询官网','官网查笔试结果 ↗','',p.resultUrl]]:[]),...(p.interviewNote?[['面试跟进',p.interviewNote]]:[])]:[];
     const dates=[...(r.applicationStart?[['申请开放',dateText(r.applicationStart),'important-date']]:p?.applicationStartText?[['申请开放',p.applicationStartText==='现可申'?p.applicationStartText:`${p.year}年${p.applicationStartText}`,dateClass(p.applicationStartText)]]:[]),...(r.deadline?[['申请截止',dateText(r.deadline),'important-date deadline-date']]:p?.deadlineText?[['申请时间',p.deadlineText,dateClass(p.deadlineText)+((dateClass(p.deadlineText)&&/截止/.test(p.deadlineText))?' deadline-date':'')]]:[]),...(!assessmentConfirmed?(r.assessment?[[p?.assessmentSession||p?.assessmentConflict?.scheduleOnly?'学校笔试安排':'笔试日期',assessmentScheduleText(s,r),examScheduled?'important-date exam-schedule-date':'important-date'],...assessmentFacts(s)]:p?.assessmentText?[['笔试/评估安排',assessmentText(p)+(/[0-9]月/.test(p.assessmentText)?'，具体日期待确认':''),dateClass(p.assessmentText)+(examScheduled?' exam-schedule-date':'')]]:[]):[]),...(r.openDay?[['开放日',dateText(r.openDay),'important-date']]:[])];
     const facts=[...examFacts,...resultFacts,...(p?.interviewNote&&!p?.resultDate?[['面试安排',p.interviewNote]]:[]),['学校介绍',introduction(s)||'—'],
-      ...(s.address?[['园址',s.address]]:[]),
+      ...kindergartenFacts(s),
       ...(p?.requiredMaterials?[['校方要求上传',p.requiredMaterials]]:[]),
-      ...(p?.optionalMaterials?[['如有可附',p.optionalMaterials]]:[]),...(s.commute?[['老师路程（原文）',s.commute]]:[]),['报名进度',r.status],...(isRetainedRecord(s)?[['选校状态','否（保留记录）']]:[]),...(r.submission?[['递交日期',dateText(r.submission),'important-date']]:[]),...(opening?[['申请开放状态',opening,'opening-pending-text']]:open?[['申请开放状态',deferred?'已开放报名 · 暂缓报名':'已开放报名',deferred?'opening-open-text opening-deferred-text':'opening-open-text']]:[]),...dates,...(p?.dateNote?[['日期说明',p.dateNote,dateClass(p.dateNote)]]:[]),...(r.teacherNote?[['告知说明',r.teacherNote]]:[]),...(r.officialNote?[['官方说明',r.officialNote]]:[]),...(r.followup||r.followupText?[['下次跟进',followupSummary(s,r,dateText(r.followup))]]:[]),...(r.notes?[['更新记录',r.notes],...(p?.updateReceivedAt?[['资料收到日期',dateText(p.updateReceivedAt)]]:[])]:[]),...(p?[['办学信息',[p.type,p.gender,p.language,p.religion==='无'?'':p.religion].filter(Boolean).join(' · ')],...(p.alias?[['其他名称',p.alias]]:[])]:[]),...(r.contact?[['学校电话',r.contact]]:[])];
+      ...(p?.optionalMaterials?[['如有可附',p.optionalMaterials]]:[]),...(s.commute?[['老师路程（原文）',s.commute]]:[]),['报名进度',r.status],...(isRetainedRecord(s)?[['选校状态','否（保留记录）']]:[]),...(r.submission?[['递交日期',dateText(r.submission),'important-date']]:[]),...(opening?[['申请开放状态',opening,'opening-pending-text']]:open?[['申请开放状态',deferred?'已开放报名 · 暂缓报名':'已开放报名',deferred?'opening-open-text opening-deferred-text':'opening-open-text']]:[]),...dates,...(p?.dateNote?[['日期说明',p.dateNote,dateClass(p.dateNote)]]:[]),...(r.teacherNote?[['告知说明',r.teacherNote]]:[]),...(r.officialNote?[['官方说明',r.officialNote]]:[]),...(r.followup||r.followupText?[['下次跟进',followupSummary(s,r,dateText(r.followup))]]:[]),...(r.notes?[['更新记录',r.notes],...(p?.updateReceivedAt?[['资料收到日期',dateText(p.updateReceivedAt)]]:[])]:[]),...(p?[['办学信息',[p.type,p.gender,p.language,p.religion==='无'?'':p.religion].filter(Boolean).join(' · ')],...(p.alias?[['其他名称',p.alias]]:[])]:[]),...(r.contact&&!isKindergarten(s)?[['学校电话',r.contact]]:[])];
     const check=scheduleCheckFor(s);
     const checked=check?`<div class="schedule-check ${check.referenceOnly||check.status==='confirmed'?'':'schedule-issue'}"><strong>${check.referenceOnly?'此前官网核查':'日期核查'} · ${esc(check.checkedAt??window.SCHEDULE_CHECK_DATA.checkedAt)}</strong>${check.referenceOnly&&check.referenceReason?`<p>${esc(check.referenceReason)}</p>`:''}<p>${esc(check.details??check.message)}</p>${(check.sources??[]).map(source=>`<a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)} ↗</a>`).join('')}</div>`:'';
     $('detail-facts').innerHTML=facts.map(([label,value,highlight,url],i)=>`${i===(examFacts.length?1:0)?assessmentConflictCard(s):''}<p><strong>${esc(label)}</strong>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(value)}</a>`:`<span${highlight?` class="${highlight}"`:''}>${esc(value)}</span>`}</p>`).join('')+(r.applicationUrl?`<p><strong>报名入口</strong><a href="${esc(r.applicationUrl)}" target="_blank" rel="noopener">官方报名 ↗</a></p>`:'')+checked+(!isKindergarten(s)&&window.renderSchoolTravel?`<p><strong>翰岭院出发</strong><span>${window.renderSchoolTravel(s,TRAVEL_SETTINGS)}</span></p>`:'');
@@ -229,10 +256,11 @@
     head.push('考试冲突','冲突处理状态','改期情况','冲突说明来源','考试选择','选择确认来源','选择收到日期');
     rows.forEach((row,i)=>{const c=csvSchools[i].plan?.assessmentConflict;row.push(assessmentConflictSummary(csvSchools[i]),c?.decisionStatus??'',conflictReschedule(c),c?.source??'',c?.decisionResolved&&c.selectedSchoolId?conflictChoiceName(c):'',c?.decisionSource??'',c?.decisionReceivedOn??'');});
     if(kindergartenExport){
-      head.push('园址','校方要求上传','如有可附');
+      head.push('园址','招生邮箱','收费资料','备选园区','校方要求上传','如有可附');
       rows.forEach((row,i)=>{
         const school=csvSchools[i];
-        row.push(school.address??'',school.plan?.requiredMaterials??'',school.plan?.optionalMaterials??'');
+        const campuses=(school.campuses??[]).map(campus=>campus.name+' '+campusSummary(campus)).join(' | ');
+        row.push(school.address??'',school.plan?.admissionEmail??'',school.plan?.fee??'',campuses,school.plan?.requiredMaterials??'',school.plan?.optionalMaterials??'');
       });
     } else if(window.schoolTravelCSV){head.push(...window.schoolTravelCSV.headers);rows.forEach((row,i)=>row.push(...window.schoolTravelCSV.values(csvSchools[i],TRAVEL_SETTINGS)));}
     download(`${kindergartenExport?'幼儿园跟踪表':'学校跟踪表'}-${today()}.csv`,'\uFEFF'+[head,...rows].map(row=>row.map(csvValue).join(',')).join('\r\n'),'text/csv;charset=utf-8');

@@ -114,3 +114,13 @@
   .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tabs button { padding-block: 9px; }
 }
+
+.kindergarten-info { margin-top: 5px; }
+.kindergarten-info div + div { margin-top: 4px; }
+.kindergarten-info strong { font-weight: 650; }
+.kindergarten-sheet .travel-cell .route-link { display: block; width: fit-content; }
+.kindergarten-sheet .travel-cell .muted { display: block; }
+
+@media screen and (max-width: 365px) {
+  .tabs button[data-scope="calendar"] { grid-column: 1 / 3; }
+}
